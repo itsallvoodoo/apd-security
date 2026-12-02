@@ -160,7 +160,30 @@ Your disconnected AAP environment is now configured to pull and use the custom E
 
 ### Usage by Red Hatters
 
-TODO
+1. Order Ansible Product Demos (APD) inside of [https://demo.redhat.com](https://demo.redhat.com)
+2. Log in to the provided AAP URL, and create a new project
+   * Name: APD Security
+   * Organization: Ansible Product Demos (APD)
+   * Execution environment: Product Demos EE
+   * Source control Type: Git
+   * Source control URL: `https://github.com/itsallvoodoo/apd-security.git`
+   * Click Create
+3. Create a bootstrapping Job Template, go to Templates -> Create template (job template)
+   * Name: Install APD Security
+   * Inventory: Ansible Product Demos Inventory
+   * Project: APD Security
+   * Playbook: install_apd_security.yml
+   * Execution environment: Product Demos EE
+   * Credentials
+     * AAP Credential
+     * APD Machine Credential
+     * AWS
+   * Click Create
+4. Go back to job templates, and run the newly created Install APD Security job template
+5. It takes about a minute to install.
+6. New job templates will be created, at this time prefaced with `PQC | `
+9. (Optional) Delete failing Inventory inputs if you want a clean green screen, Insights and CNV
+10. At this time, you will also want to run multi-demo setup (linux,windows,cloud) and then Deploy Cloud Stack workflow
 
 ### Usage by Anyone else
 
