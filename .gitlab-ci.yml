@@ -16,16 +16,19 @@ push_to_github:
     - git config --global user.name "General CI"
 
     # Checkout a temporary clean branch to strip internal files
-    - git checkout -b github-export
+    - git checkout -B github-export
     - git rm -f --ignore-unmatch .gitlab-ci.yml
     - git commit -m "$CI_COMMIT_TITLE" --allow-empty
 
     # Push the cleaned commit to GitHub's main branch
     - git push -f https://${GITHUB_USER}:${GITHUB_TOKEN}@github.com/${GITHUB_REPO}.git github-export:main
 
+    # Return to detached HEAD and delete the temporary branch
+    - git checkout --detach
+    - git branch -D github-export
+
 create_github_release:
   stage: release
-  image: alpine:latest
   needs:
     - push_to_github
   rules:
@@ -62,3 +65,6 @@ create_github_release:
     # Create the tag on GitHub's main branch and attach the zip release
     - export GH_TOKEN=${GITHUB_TOKEN}
     - gh release create "$NEW_TAG" "release-${NEW_TAG}.zip" --repo "${GITHUB_REPO}" --target main --title "$NEW_TAG" --notes "$CI_COMMIT_MESSAGE"
+
+    # Clean up the generated zip file from the shell runner workspace
+    - rm -f release-${NEW_TAG}.zip
